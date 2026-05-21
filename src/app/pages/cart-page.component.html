@@ -1,0 +1,47 @@
+<main class="content-wrap cart-page">
+  <div class="cart-header">
+    <div>
+      <h1>Cart</h1>
+      <p class="muted">Here are the dishes you added to the basket.</p>
+    </div>
+
+    <a routerLink="/" class="back-btn">Back to menu</a>
+  </div>
+
+  <section class="basket" *ngIf="items.length; else emptyState">
+    <article class="basket-row" *ngFor="let item of items; trackBy: trackByIds">
+      <img class="thumb" [src]="item.product.image" [alt]="item.product.name">
+
+      <div class="info">
+        <h3>{{ item.product.name }}</h3>
+        <div class="subline">
+          <span>{{ item.price | number:'1.2-2' }} ₾ each</span>
+          <span>•</span>
+          <span>{{ item.product.spicy }} / 4</span>
+        </div>
+      </div>
+
+      <div class="qty">
+        <button type="button" (click)="decrease(item)">−</button>
+        <span>{{ item.quantity }}</span>
+        <button type="button" (click)="increase(item)">+</button>
+      </div>
+
+      <div class="price">{{ item.totalPrice | number:'1.2-2' }} ₾</div>
+
+      <button class="remove" type="button" (click)="remove(item)">Remove</button>
+    </article>
+
+    <div class="summary">
+      <span>Total</span>
+      <strong>{{ total | number:'1.2-2' }} ₾</strong>
+    </div>
+  </section>
+
+  <ng-template #emptyState>
+    <section class="empty">
+      <h2>Your basket is empty</h2>
+      <p class="muted">Add dishes from the menu to see them here.</p>
+    </section>
+  </ng-template>
+</main>

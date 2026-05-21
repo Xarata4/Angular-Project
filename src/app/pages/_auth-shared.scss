@@ -1,0 +1,247 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 76px);
+}
+
+.auth-page {
+  min-height: calc(100vh - 76px);
+  padding: 48px 0 68px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 12%, transparent), transparent 34%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface) 20%, transparent), transparent);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 460px);
+  gap: 34px;
+  align-items: center;
+}
+
+.auth-copy {
+  max-width: 640px;
+}
+
+.eyebrow,
+.card-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.auth-copy h1 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 4.8vw, 58px);
+  line-height: 1.02;
+}
+
+.auth-copy p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.feature-card {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 8px;
+}
+
+.feature-card strong {
+  font-size: 15px;
+}
+
+.feature-card span {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.auth-card {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow-strong);
+  display: grid;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.theme-btn,
+.submit-btn {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  padding: 14px 18px;
+  margin-top: 10px;
+  margin-left: 20px;
+  box-shadow: 0 14px 26px rgba(214, 31, 31, 0.24);
+}
+
+.theme-btn:hover,
+.submit-btn:hover {
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.8;
+  cursor: progress;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.field span {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--input-bg);
+  color: var(--text);
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.field input::placeholder {
+  color: color-mix(in srgb, var(--muted) 74%, transparent);
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.remember-row {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.remember-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.helper {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.error {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.switch-link {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.switch-link a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 980px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-copy {
+    order: 2;
+  }
+
+  .auth-card {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .two-up {
+    grid-template-columns: 1fr;
+  }
+
+  .card-head {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,65 @@
+<main class="auth-page">
+  <div class="content-wrap auth-layout">
+    <section class="auth-copy">
+      <p class="eyebrow">Join now</p>
+      <h1>Create your account.</h1>
+      <p>
+        Start a fresh session, save your preferences, and move through the restaurant site with a clean sign-up flow.
+      </p>
+
+      
+    </section>
+
+    <section class="auth-card">
+      <div class="card-head">
+        <div>
+          <p class="card-kicker">Register</p>
+          <h2>Make your account</h2>
+        </div>
+
+
+      </div>
+
+      <p class="helper">Fill in the form to create your account and sign in right away.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <span>Name</span>
+          <input type="text" formControlName="displayName" placeholder="Your name" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <span>Email</span>
+          <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="two-up">
+          <div class="field">
+            <span>Password</span>
+            <input type="password" formControlName="password" placeholder="Create a password" autocomplete="new-password">
+          </div>
+
+          <div class="field">
+            <span>Confirm password</span>
+            <input type="password" formControlName="confirmPassword" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" formControlName="rememberDevice">
+          <span>Remember me on this device</span>
+        </label>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button class="submit-btn" type="submit" [disabled]="loading">
+          {{ loading ? 'Creating account…' : 'Create account' }}
+        </button>
+      </form>
+
+      <p class="switch-link">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </section>
+  </div>
+</main>

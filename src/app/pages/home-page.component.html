@@ -1,0 +1,85 @@
+<div class="banner">
+  <div class="content-wrap banner-inner">
+    <h1>Fresh food, simple ordering, and a smooth table-side experience.</h1>
+  </div>
+</div>
+
+<main class="content-wrap main-area">
+  <section class="categories-panel">
+    <h2>Categories</h2>
+
+    <div class="tabs-row">
+      <button class="tab" [class.active]="activeCategoryId === null" (click)="setCategory(null)">All</button>
+      <button
+        class="tab"
+        *ngFor="let category of orderedCategories; trackBy: trackById"
+        [class.active]="activeCategoryId === category.id"
+        (click)="setCategory(category.id)">
+        {{ category.name }}
+      </button>
+    </div>
+
+    <div class="menu-layout">
+      <aside class="filter-card">
+        <div class="filter-head">
+          <span>Filter</span>
+          <span class="filter-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13">
+              <path fill="currentColor" d="M3 5h18l-7 8v5l-4 2v-7L3 5z"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-label">Spiciness: {{ spicyLabel }}</div>
+          <input class="range" type="range" min="0" max="4" step="1" [formControl]="filters.controls.spicyCount">
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" [formControl]="filters.controls.hasNuts">
+          <span>No nuts</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" [formControl]="filters.controls.vegetarianOnly">
+          <span>Vegetarian only</span>
+        </label>
+
+        <button class="filter-btn reset" type="button" (click)="resetFilters()">Reset</button>
+        <button class="filter-btn apply" type="button" (click)="applyFilters()">Apply filter</button>
+      </aside>
+
+      <section class="results">
+        <div class="grid" *ngIf="products.length; else emptyState">
+          <article class="card" *ngFor="let product of products; trackBy: trackById">
+            <div class="img-wrap">
+              <img [src]="product.image" [alt]="product.name">
+            </div>
+
+            <div class="card-body">
+              <h4>{{ product.name }}</h4>
+
+              <div class="spice-line">Spiciness: {{ product.spicy }}</div>
+
+              <div class="meta">
+                <span class="flag" [class.on]="product.hasNuts">Nuts</span>
+                <span class="flag" [class.on]="product.isVegetarian">Vegetarian</span>
+              </div>
+
+              <div class="bottom-row">
+                <span class="price">{{ product.price | number:'1.2-2' }} ₾</span>
+                <button class="add-btn" type="button" (click)="addToBasket(product)">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <ng-template #emptyState>
+          <div class="empty">
+            <p>No dishes match the selected filters.</p>
+          </div>
+        </ng-template>
+      </section>
+    </div>
+  </section>
+</main>

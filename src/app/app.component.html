@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="content-wrap topbar-inner">
+      <a [routerLink]="(isAuthenticated$ | async) ? '/' : '/login'" class="brand" aria-label="Restaurant home">
+        <span class="brand-mark">R</span>
+        <span class="brand-copy">
+          <strong>Step Restaurant</strong>
+          <small>Fresh dining made simple</small>
+        </span>
+      </a>
+
+      <nav class="nav" *ngIf="(isAuthenticated$ | async)">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Menu</a>
+        <a routerLink="/cart" routerLinkActive="active">Cart</a>
+      </nav>
+
+      <div class="actions">
+        <div class="session-chip" *ngIf="(isAuthenticated$ | async) && (session$ | async) as session">
+          <span class="session-avatar">{{ getInitials(session.displayName) }}</span>
+          <span class="session-copy">
+            <strong>{{ session.displayName }}</strong>
+            <small>{{ session.email }}</small>
+          </span>
+        </div>
+
+        <button type="button" class="theme-toggle" (click)="toggleTheme()">
+          {{ (theme$ | async) === 'dark' ? 'Light mode' : 'Dark mode' }}
+        </button>
+
+        <ng-container *ngIf="(isAuthenticated$ | async); else guestActions">
+          <button type="button" class="auth-btn" (click)="logout()">Logout</button>
+        </ng-container>
+
+        <ng-template #guestActions>
+          <a routerLink="/login" class="auth-btn">Login</a>
+          <a routerLink="/register" class="auth-btn auth-btn-accent">Register</a>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <router-outlet></router-outlet>
+</div>

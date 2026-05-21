@@ -1,0 +1,53 @@
+<main class="auth-page">
+  <div class="content-wrap auth-layout">
+    <section class="auth-copy">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to your table.</h1>
+      <p>
+        Continue your order, manage your basket, and keep the experience smooth across light and dark mode.
+      </p>
+
+      
+    </section>
+
+    <section class="auth-card">
+      <div class="card-head">
+        <div>
+          <p class="card-kicker">Login</p>
+          <h2>Glad to see you again</h2>
+        </div>
+
+
+      </div>
+
+      <p class="helper">Use your email and password to continue.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <span>Email</span>
+          <input type="email" formControlName="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <span>Password</span>
+          <input type="password" formControlName="password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" formControlName="rememberDevice">
+          <span>Remember me on this device</span>
+        </label>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button class="submit-btn" type="submit" [disabled]="loading">
+          {{ loading ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="switch-link">
+        New here? <a routerLink="/register">Create an account</a>
+      </p>
+    </section>
+  </div>
+</main>
